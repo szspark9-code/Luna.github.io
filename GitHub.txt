@@ -1,0 +1,75 @@
+ <!DOCTYPE html>  <html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>Jarvis-Style Image Switcher</title>  
+<style>  
+  body {  
+    background-color: #0a0f1c;  
+    color: white;  
+    font-family: 'Segoe UI', sans-serif;  
+    text-align: center;  
+    margin: 0;  
+    padding: 2rem;  
+  }  h1 {
+color: #00eaff;
+text-shadow: 0 0 10px #00eaff, 0 0 20px #00eaff;
+}
+
+.button-container {
+display: flex;
+justify-content: center;
+gap: 1rem;
+margin-bottom: 2rem;
+flex-wrap: wrap;
+}
+
+.jarvis-button {
+background: transparent;
+border: 2px solid #00eaff;
+color: #00eaff;
+padding: 0.7rem 1.2rem;
+font-size: 1rem;
+cursor: pointer;
+border-radius: 8px;
+transition: 0.3s;
+box-shadow: 0 0 10px #00eaff;
+}
+
+.jarvis-button:hover {
+background-color: #00eaff;
+color: #0a0f1c;
+box-shadow: 0 0 20px #00eaff, 0 0 40px #00eaff;
+transform: scale(1.05);
+}
+
+.image-display {
+max-width: 90%;
+max-height: 70vh;
+border: 3px solid #00eaff;
+border-radius: 12px;
+box-shadow: 0 0 20px #00eaff;
+transition: opacity 0.5s ease-in-out;
+}
+
+.hidden {
+opacity: 0;
+}
+</style>
+
+</head>  
+<body>  <h1>Jarvis Image Switcher</h1>  <div class="button-container">  
+  <button class="jarvis-button" onclick="changeImage('https://picsum.photos/id/1015/800/500')">City</button>  
+  <button class="jarvis-button" onclick="changeImage('https://picsum.photos/id/1025/800/500')">Nature</button>  
+  <button class="jarvis-button" onclick="changeImage('https://picsum.photos/id/1005/800/500')">Space</button>  
+</div>  <img id="displayImage" class="image-display" src="https://picsum.photos/id/1015/800/500" alt="Display">  <script>  
+  function changeImage(url) {  
+    const img = document.getElementById('displayImage');  
+    img.classList.add('hidden');  
+    setTimeout(() => {  
+      img.src = url;  
+      img.classList.remove('hidden');  
+    }, 300);  
+  }  
+</script>  </body>  
+</html>
